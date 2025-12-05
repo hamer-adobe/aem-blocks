@@ -81,6 +81,8 @@ class SNOWCustomerReview {
             renewalDue: formData.get('renewalDue'),
             ltsStatus: formData.get('ltsStatus'),
             aemVersion: formData.get('aemVersion'),
+            patchingSchedule: formData.get('patchingSchedule'),
+            patchingStatus: formData.get('patchingStatus'),
             timestamp: new Date().toISOString()
         };
         
@@ -170,6 +172,14 @@ class SNOWCustomerReview {
                     <div class="review-field-value">${this.escapeHtml(review.aemVersion)}</div>
                 </div>
                 <div class="review-field">
+                    <div class="review-field-label">Patching Schedule</div>
+                    <div class="review-field-value">${this.escapeHtml(review.patchingSchedule)}</div>
+                </div>
+                <div class="review-field">
+                    <div class="review-field-label">Patching Status</div>
+                    <div class="review-field-value">${this.escapeHtml(review.patchingStatus)}</div>
+                </div>
+                <div class="review-field">
                     <div class="review-field-label">Additional Information for Management</div>
                     <div class="review-field-value">${this.escapeHtml(review.managementInfo)}</div>
                 </div>
@@ -230,6 +240,8 @@ class SNOWCustomerReview {
             text += `Renewal Due Soon: ${review.renewalDue}\n`;
             text += `LTS Status: ${review.ltsStatus}\n`;
             text += `AEM Version: ${review.aemVersion}\n`;
+            text += `Patching Schedule: ${review.patchingSchedule}\n`;
+            text += `Patching Status: ${review.patchingStatus}\n`;
             text += `Additional Information: ${review.managementInfo}\n`;
             
             // Add separator between reviews (but not after the last one)
