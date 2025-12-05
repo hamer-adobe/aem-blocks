@@ -62,28 +62,47 @@
                         <input type="text" id="aemVersion" name="aemVersion" required placeholder="Enter AEM version">
                     </div>
 
-                    <div class="form-group">
-                        <label class="radio-label">Patching Schedule *</label>
-                        <div class="radio-group">
-                            <label class="radio-option">
-                                <input type="radio" name="patchingSchedule" value="Monthly" required>
-                                <span>Monthly</span>
-                            </label>
-                            <label class="radio-option">
-                                <input type="radio" name="patchingSchedule" value="Quarterly">
-                                <span>Quarterly</span>
-                            </label>
+                    <div class="form-group patching-group">
+                        <label class="section-label">Patching *</label>
+                        <div class="patching-container">
+                            <div class="patching-field">
+                                <label class="radio-label">Schedule</label>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="patchingSchedule" value="Monthly" required>
+                                        <span>Monthly</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="patchingSchedule" value="Quarterly">
+                                        <span>Quarterly</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="patching-field">
+                                <label for="patchingStatus">Status</label>
+                                <select id="patchingStatus" name="patchingStatus" required>
+                                    <option value="">Select status</option>
+                                    <option value="Not Started">Not Started</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="patchingStatus">Patching Status *</label>
-                        <select id="patchingStatus" name="patchingStatus" required>
-                            <option value="">Select status</option>
-                            <option value="Not Started">Not Started</option>
-                            <option value="In Progress">In Progress</option>
-                            <option value="Completed">Completed</option>
+                        <label for="load">Load *</label>
+                        <select id="load" name="load" required>
+                            <option value="">Select load</option>
+                            <option value="Small">Small</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Large">Large</option>
                         </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="overages">Overages *</label>
+                        <input type="text" id="overages" name="overages" required placeholder="Enter overages information">
                     </div>
 
                     <div class="form-actions">

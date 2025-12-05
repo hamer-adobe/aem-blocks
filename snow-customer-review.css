@@ -138,6 +138,52 @@ body {
     padding-right: 36px;
 }
 
+/* Patching Group */
+.patching-group {
+    background: var(--background);
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-color);
+}
+
+.patching-group .section-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    display: block;
+}
+
+.patching-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.patching-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.patching-field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.patching-field .radio-label {
+    margin-bottom: 8px;
+}
+
+.patching-field .radio-group {
+    margin-top: 0;
+}
+
+.patching-field select {
+    width: 100%;
+}
+
 .form-group textarea {
     resize: vertical;
     min-height: 120px;
