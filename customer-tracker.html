@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Tracking Application</title>
+    <link rel="stylesheet" href="customer-tracker.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>Customer Tracking Application</h1>
+            <div class="header-actions">
+                <input type="text" id="searchInput" placeholder="Search customers..." class="search-input">
+                <button id="addCustomerBtn" class="btn btn-primary">+ Add New Customer</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Customer List View -->
+            <section id="customerListSection" class="customer-list-section">
+                <div class="list-controls">
+                    <div class="filters">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Statuses</option>
+                            <option value="Free-Trial">Free Trial</option>
+                            <option value="Pre-production">Pre-production</option>
+                            <option value="Production">Production</option>
+                            <option value="Terminated">Terminated</option>
+                        </select>
+                        <select id="deploymentFilter" class="filter-select">
+                            <option value="">All Deployments</option>
+                            <option value="AMS">AMS</option>
+                            <option value="CS">CS</option>
+                            <option value="EDS">EDS</option>
+                            <option value="On-Prem">On-Prem</option>
+                        </select>
+                        <select id="geoFilter" class="filter-select">
+                            <option value="">All GEOs</option>
+                            <option value="NA">North America</option>
+                            <option value="EMEA">EMEA</option>
+                            <option value="APAC">APAC</option>
+                            <option value="LATAM">LATAM</option>
+                        </select>
+                    </div>
+                    <div class="view-toggle">
+                        <button id="cardViewBtn" class="view-btn active" data-view="card">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <rect x="2" y="2" width="7" height="7" rx="1"/>
+                                <rect x="11" y="2" width="7" height="7" rx="1"/>
+                                <rect x="2" y="11" width="7" height="7" rx="1"/>
+                                <rect x="11" y="11" width="7" height="7" rx="1"/>
+                            </svg>
+                        </button>
+                        <button id="tableViewBtn" class="view-btn" data-view="table">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <rect x="2" y="3" width="16" height="2"/>
+                                <rect x="2" y="7" width="16" height="2"/>
+                                <rect x="2" y="11" width="16" height="2"/>
+                                <rect x="2" y="15" width="16" height="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="customerCardsView" class="customer-cards"></div>
+                <div id="customerTableView" class="customer-table-container" style="display: none;"></div>
+            </section>
+
+            <!-- Customer Form Modal -->
+            <div id="customerFormModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="formTitle">Add New Customer</h2>
+                        <button class="close-btn" id="closeModalBtn">&times;</button>
+                    </div>
+                    <form id="customerForm" class="customer-form">
+                        <!-- Basic Information -->
+                        <div class="form-section">
+                            <h3 class="section-title">Basic Information</h3>
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="companyName">Company Name *</label>
+                                    <input type="text" id="companyName" name="companyName" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="notes">Notes</label>
+                                    <textarea id="notes" name="notes" rows="3"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="industry">Industry</label>
+                                    <input type="text" id="industry" name="industry">
+                                </div>
+                                <div class="form-group">
+                                    <label for="geo">GEO</label>
+                                    <select id="geo" name="geo">
+                                        <option value="">Select GEO</option>
+                                        <option value="NA">North America</option>
+                                        <option value="EMEA">EMEA</option>
+                                        <option value="APAC">APAC</option>
+                                        <option value="LATAM">LATAM</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Deployment & Status -->
+                        <div class="form-section">
+                            <h3 class="section-title">Deployment & Status</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="deploymentType">Deployment Type *</label>
+                                    <select id="deploymentType" name="deploymentType" required>
+                                        <option value="">Select Type</option>
+                                        <option value="AMS">AMS</option>
+                                        <option value="CS">CS</option>
+                                        <option value="EDS">EDS</option>
+                                        <option value="On-Prem">On-Prem</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="status">Status *</label>
+                                    <select id="status" name="status" required>
+                                        <option value="">Select Status</option>
+                                        <option value="Free-Trial">Free Trial</option>
+                                        <option value="Pre-production">Pre-production</option>
+                                        <option value="Production">Production</option>
+                                        <option value="Terminated">Terminated</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ese">ESE</label>
+                                    <input type="text" id="ese" name="ese">
+                                </div>
+                                <div class="form-group">
+                                    <label for="coverEse">Cover ESE</label>
+                                    <input type="text" id="coverEse" name="coverEse">
+                                </div>
+                                <div class="form-group">
+                                    <label for="asoTier">ASO Tier</label>
+                                    <select id="asoTier" name="asoTier">
+                                        <option value="">Select Tier</option>
+                                        <option value="Premium">Premium</option>
+                                        <option value="Ultimate">Ultimate</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contract Details -->
+                        <div class="form-section">
+                            <h3 class="section-title">Contract Details</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="contractStartDate">Contract Start Date</label>
+                                    <input type="date" id="contractStartDate" name="contractStartDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contractEndDate">Contract End Date</label>
+                                    <input type="date" id="contractEndDate" name="contractEndDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="goLiveDate">Go Live Date</label>
+                                    <input type="date" id="goLiveDate" name="goLiveDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contractAmount">Contract $ Amount</label>
+                                    <input type="number" id="contractAmount" name="contractAmount" step="0.01">
+                                </div>
+                                <div class="form-group">
+                                    <label for="drNumber">DR Number</label>
+                                    <input type="text" id="drNumber" name="drNumber">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Team & Contacts -->
+                        <div class="form-section">
+                            <h3 class="section-title">Team & Account Management</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="accountManager">Account Manager</label>
+                                    <input type="text" id="accountManager" name="accountManager">
+                                </div>
+                                <div class="form-group">
+                                    <label for="technicalAccountManager">Technical Account Manager</label>
+                                    <input type="text" id="technicalAccountManager" name="technicalAccountManager">
+                                </div>
+                            </div>
+                            
+                            <div class="subsection">
+                                <div class="subsection-header">
+                                    <h4>Customer Contacts</h4>
+                                    <button type="button" id="addContactBtn" class="btn btn-small">+ Add Contact</button>
+                                </div>
+                                <div id="customerContacts" class="contacts-list"></div>
+                            </div>
+                        </div>
+
+                        <!-- URLs & Links -->
+                        <div class="form-section">
+                            <h3 class="section-title">URLs & Links</h3>
+                            <div class="subsection">
+                                <div class="subsection-header">
+                                    <h4>Domains</h4>
+                                    <button type="button" id="addDomainBtn" class="btn btn-small">+ Add Domain</button>
+                                </div>
+                                <div id="domainsList" class="domains-list"></div>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="asoLink">ASO Link</label>
+                                    <input type="url" id="asoLink" name="asoLink">
+                                </div>
+                                <div class="form-group">
+                                    <label for="gitUrl">Git URL</label>
+                                    <input type="url" id="gitUrl" name="gitUrl">
+                                </div>
+                                <div class="form-group">
+                                    <label for="authorUrl">Author URL (for auto-optimize)</label>
+                                    <input type="url" id="authorUrl" name="authorUrl">
+                                </div>
+                                <div class="form-group">
+                                    <label for="optelDashboardLink">OpTel Dashboard Link</label>
+                                    <input type="url" id="optelDashboardLink" name="optelDashboardLink">
+                                </div>
+                                <div class="form-group">
+                                    <label for="slackTeamsChannel">Slack/Teams Channel Link</label>
+                                    <input type="url" id="slackTeamsChannel" name="slackTeamsChannel">
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="backofficeLinks">Back Office Link(s)</label>
+                                <textarea id="backofficeLinks" name="backofficeLinks" rows="2" placeholder="Enter multiple links, one per line"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Technical Details -->
+                        <div class="form-section">
+                            <h3 class="section-title">Technical Details</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="imsorgId">IMSORG ID</label>
+                                    <input type="text" id="imsorgId" name="imsorgId">
+                                </div>
+                                <div class="form-group">
+                                    <label for="spacecatOrgId">Spacecat Org ID</label>
+                                    <input type="text" id="spacecatOrgId" name="spacecatOrgId">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cloudManagerProgramId">Cloud Manager Program ID</label>
+                                    <input type="text" id="cloudManagerProgramId" name="cloudManagerProgramId">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cloudManagerEnvId">Cloud Manager Environment ID</label>
+                                    <input type="text" id="cloudManagerEnvId" name="cloudManagerEnvId">
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="headless">Headless</label>
+                                    <select id="headless" name="headless">
+                                        <option value="">Select</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="headlessDescription">Headless Description</label>
+                                    <input type="text" id="headlessDescription" name="headlessDescription">
+                                </div>
+                                <div class="form-group">
+                                    <label for="preflight">Preflight</label>
+                                    <select id="preflight" name="preflight">
+                                        <option value="">Select</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="preflightDetails">Preflight Details</label>
+                                    <input type="text" id="preflightDetails" name="preflightDetails">
+                                </div>
+                                <div class="form-group">
+                                    <label for="optelEnabled">OpTel Enabled</label>
+                                    <select id="optelEnabled" name="optelEnabled">
+                                        <option value="">Select</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="autoOptimizeEnabled">Auto-Optimize Enabled</label>
+                                    <select id="autoOptimizeEnabled" name="autoOptimizeEnabled">
+                                        <option value="">Select</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="imsEnabled">IMS Enabled</label>
+                                    <select id="imsEnabled" name="imsEnabled">
+                                        <option value="">Select</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Customer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="customer-tracker.js"></script>
+</body>
+</html>
+
+
+
+
+
+

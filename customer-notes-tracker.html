@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Notes Tracker</title>
+    <link rel="stylesheet" href="customer-notes-tracker.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>Customer Notes Tracker</h1>
+            <p class="subtitle">Track customer interactions and status updates</p>
+        </header>
+
+        <div class="app-content">
+            <!-- Add New Note Section -->
+            <section class="add-note-section">
+                <div class="section-header">
+                    <h2>Add New Customer Note</h2>
+                    <button id="toggle-form" class="btn btn-primary">+ Add Note</button>
+                </div>
+
+                <form id="customer-note-form" class="note-form hidden">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="customer-name">Customer Name</label>
+                            <input type="text" id="customer-name" name="customerName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="note-date">Date</label>
+                            <input type="date" id="note-date" name="date" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="comments">Comments</label>
+                            <textarea id="comments" name="comments" rows="4" placeholder="Enter your comments about the customer interaction..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="engagement-status">Engagement Status</label>
+                            <select id="engagement-status" name="engagementStatus" required>
+                                <option value="">Select status...</option>
+                                <option value="blue">Blue</option>
+                                <option value="green">Green</option>
+                                <option value="yellow">Yellow</option>
+                                <option value="red">Red</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="blockers-status">Blockers Status</label>
+                            <select id="blockers-status" name="blockersStatus" required>
+                                <option value="">Select status...</option>
+                                <option value="blue">Blue</option>
+                                <option value="green">Green</option>
+                                <option value="yellow">Yellow</option>
+                                <option value="red">Red</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="blocker-reason">Blocker Reason</label>
+                            <textarea id="blocker-reason" name="blockerReason" rows="3" placeholder="Describe any blockers or issues..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="health-status">Health Status</label>
+                            <select id="health-status" name="healthStatus" required>
+                                <option value="">Select status...</option>
+                                <option value="blue">Blue</option>
+                                <option value="green">Green</option>
+                                <option value="yellow">Yellow</option>
+                                <option value="red">Red</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="product-feedback">Product Feedback</label>
+                            <textarea id="product-feedback" name="productFeedback" rows="4" placeholder="Enter customer feedback about the product..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancel-form" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Note</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Search and Filter Section -->
+            <section class="search-section">
+                <div class="search-controls">
+                    <div class="search-group">
+                        <input type="text" id="search-input" placeholder="Search by customer name or comments...">
+                        <button id="search-btn" class="btn btn-outline">Search</button>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <select id="filter-engagement" class="filter-select">
+                            <option value="">All Engagement</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="red">Red</option>
+                        </select>
+                        
+                        <select id="filter-health" class="filter-select">
+                            <option value="">All Health</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="red">Red</option>
+                        </select>
+                        
+                        <button id="clear-filters" class="btn btn-outline">Clear Filters</button>
+                        <button id="export-html" class="btn btn-primary">Export HTML</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes Display Section -->
+            <section class="notes-section">
+                <div class="section-header">
+                    <h2>Customer Notes</h2>
+                    <div class="notes-count">
+                        <span id="notes-count">0</span> notes
+                    </div>
+                </div>
+
+                <div id="notes-container" class="notes-container">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <h3>No customer notes yet</h3>
+                        <p>Add your first customer note to get started tracking interactions.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- HTML Export Modal -->
+    <div id="html-export-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export Notes as HTML</h3>
+                <button id="close-html-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="export-description">Copy the HTML below to add to your external system:</p>
+                <div class="html-output-container">
+                    <textarea id="html-output" readonly></textarea>
+                </div>
+                <div class="form-actions">
+                    <button id="copy-html" class="btn btn-primary">Copy to Clipboard</button>
+                    <button id="download-html" class="btn btn-secondary">Download HTML</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Customer Note</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            
+            <form id="edit-note-form" class="note-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="edit-customer-name">Customer Name</label>
+                        <input type="text" id="edit-customer-name" name="customerName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-note-date">Date</label>
+                        <input type="date" id="edit-note-date" name="date" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="edit-comments">Comments</label>
+                        <textarea id="edit-comments" name="comments" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-engagement-status">Engagement Status</label>
+                        <select id="edit-engagement-status" name="engagementStatus" required>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="red">Red</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-blockers-status">Blockers Status</label>
+                        <select id="edit-blockers-status" name="blockersStatus" required>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="red">Red</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="edit-blocker-reason">Blocker Reason</label>
+                        <textarea id="edit-blocker-reason" name="blockerReason" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-health-status">Health Status</label>
+                        <select id="edit-health-status" name="healthStatus" required>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="red">Red</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="edit-product-feedback">Product Feedback</label>
+                        <textarea id="edit-product-feedback" name="productFeedback" rows="4"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancel-edit" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="customer-notes-tracker.js"></script>
+</body>
+</html>
+

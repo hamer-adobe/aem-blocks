@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Supplement Tracker</title>
+    <link rel="stylesheet" href="supplement-tracker.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>💊 Daily Supplement Tracker</h1>
+            <nav class="app-nav">
+                <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+                <button class="nav-btn" data-section="add-supplement">Add Supplement</button>
+                <button class="nav-btn" data-section="record-intake">Record Intake</button>
+                <button class="nav-btn" data-section="history">History</button>
+            </nav>
+        </header>
+
+        <main class="app-main">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="app-section active">
+                <h2>Today's Progress</h2>
+                <div class="today-date">
+                    <span id="current-date"></span>
+                </div>
+                
+                <div class="today-summary">
+                    <div class="summary-card">
+                        <h3>Supplements Taken</h3>
+                        <span class="summary-number" id="taken-count">0</span>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Total Supplements</h3>
+                        <span class="summary-number" id="total-supplements">0</span>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Completion Rate</h3>
+                        <span class="summary-number" id="completion-rate">0%</span>
+                    </div>
+                </div>
+
+                <div class="todays-supplements">
+                    <h3>Today's Supplement List</h3>
+                    <div id="todays-list" class="supplement-list">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Supplement Section -->
+            <section id="add-supplement" class="app-section">
+                <h2>Add New Supplement</h2>
+                <form id="supplement-form" class="supplement-form">
+                    <div class="form-group">
+                        <label for="supplement-name">Supplement Name</label>
+                        <input type="text" id="supplement-name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="supplement-dosage">Dosage Amount</label>
+                        <input type="text" id="supplement-dosage" name="dosage" placeholder="e.g., 1000mg, 2 tablets" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="supplement-frequency">Daily Frequency</label>
+                        <select id="supplement-frequency" name="frequency" required>
+                            <option value="">Select frequency</option>
+                            <option value="1">Once daily</option>
+                            <option value="2">Twice daily</option>
+                            <option value="3">Three times daily</option>
+                            <option value="4">Four times daily</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="supplement-notes">Notes (optional)</label>
+                        <textarea id="supplement-notes" name="notes" placeholder="Best taken with food, morning only, etc."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Add Supplement</button>
+                </form>
+
+                <div class="existing-supplements">
+                    <h3>Your Supplements</h3>
+                    <div id="supplements-list" class="supplements-grid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Record Intake Section -->
+            <section id="record-intake" class="app-section">
+                <h2>Record Daily Intake</h2>
+                <div class="intake-date">
+                    <label for="intake-date">Date:</label>
+                    <input type="date" id="intake-date" name="date">
+                </div>
+                
+                <div id="intake-supplements" class="intake-list">
+                    <!-- Dynamically populated with supplements -->
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history" class="app-section">
+                <h2>Intake History</h2>
+                <div class="history-filters">
+                    <div class="filter-group">
+                        <label for="history-period">Time Period:</label>
+                        <select id="history-period">
+                            <option value="7">Last 7 days</option>
+                            <option value="30">Last 30 days</option>
+                            <option value="90">Last 90 days</option>
+                            <option value="all">All time</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="history-content" class="history-content">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="supplement-tracker.js"></script>
+</body>
+</html>
+

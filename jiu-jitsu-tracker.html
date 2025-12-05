@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jiu Jitsu Technique Tracker</title>
+    <link rel="stylesheet" href="jiu-jitsu-tracker.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🥋 Jiu Jitsu Technique Tracker</h1>
+            <div class="storage-info">
+                <p>💾 Data is saved to browser storage. Use Export/Import to backup your techniques.</p>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="export-btn" class="btn btn-secondary">📥 Export to JSON</button>
+                <button type="button" id="import-btn" class="btn btn-secondary">📤 Import from JSON</button>
+                <input type="file" id="import-file" accept=".json" style="display: none;">
+            </div>
+        </header>
+
+        <main>
+            <!-- Add Technique Form -->
+            <section class="form-section">
+                <h2>Add New Technique</h2>
+                <form id="technique-form">
+                    <div class="form-group">
+                        <label for="technique-name">Technique Name *</label>
+                        <input type="text" id="technique-name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="position">Position *</label>
+                            <select id="position" required>
+                                <option value="">Select Position</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="submission">Submission *</label>
+                            <select id="submission" required>
+                                <option value="">Select Option</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="youtube-link">YouTube Link</label>
+                        <input type="url" id="youtube-link" placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jiu-jitsu-source">Jiu Jitsu Source</label>
+                        <input type="text" id="jiu-jitsu-source" placeholder="e.g., John Danaher, Bernardo Faria, etc.">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" rows="5" placeholder="Add your notes about this technique..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Add Technique</button>
+                </form>
+            </section>
+
+            <!-- Manage Positions -->
+            <section class="positions-section">
+                <h2>Manage Positions</h2>
+                <div class="position-manager">
+                    <div class="form-group">
+                        <label for="new-position">Add New Position</label>
+                        <div class="input-button-group">
+                            <input type="text" id="new-position" placeholder="Enter new position name">
+                            <button type="button" id="add-position-btn" class="btn btn-secondary">Add Position</button>
+                        </div>
+                    </div>
+                    <div id="positions-list" class="positions-list"></div>
+                </div>
+            </section>
+
+            <!-- Filter and Display Techniques -->
+            <section class="techniques-section">
+                <h2>Techniques</h2>
+                
+                <div class="filters">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="filter-position">Filter by Position</label>
+                            <select id="filter-position">
+                                <option value="">All Positions</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-submission">Filter by Submission</label>
+                            <select id="filter-submission">
+                                <option value="">All</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="button" id="clear-filters-btn" class="btn btn-secondary">Clear Filters</button>
+                </div>
+
+                <div id="techniques-list" class="techniques-list">
+                    <p class="empty-state">No techniques added yet. Add your first technique above!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Technique Modal -->
+    <div id="edit-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Technique</h2>
+                <button type="button" class="close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="edit-technique-form">
+                <div class="form-group">
+                    <label for="edit-technique-name">Technique Name *</label>
+                    <input type="text" id="edit-technique-name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-position">Position *</label>
+                        <select id="edit-position" required>
+                            <option value="">Select Position</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-submission">Submission *</label>
+                        <select id="edit-submission" required>
+                            <option value="">Select Option</option>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-youtube-link">YouTube Link</label>
+                    <input type="url" id="edit-youtube-link" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-jiu-jitsu-source">Jiu Jitsu Source</label>
+                    <input type="text" id="edit-jiu-jitsu-source" placeholder="e.g., John Danaher, Bernardo Faria, etc.">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-notes">Notes</label>
+                    <textarea id="edit-notes" rows="5" placeholder="Add your notes about this technique..."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="jiu-jitsu-tracker.js"></script>
+</body>
+</html>
+
