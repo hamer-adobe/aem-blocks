@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNOW Customer Review</title>
+    <link rel="stylesheet" href="snow-customer-review.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>SNOW Customer Review</h1>
+            <p class="subtitle">Capture customer updates for management review</p>
+        </header>
+
+        <main class="app-main">
+            <!-- Review Form Section -->
+            <section class="form-section">
+                <h2>Customer Review Form</h2>
+                <form id="reviewForm" class="review-form">
+                    <div class="form-group">
+                        <label for="customerName">Customer Name *</label>
+                        <input type="text" id="customerName" name="customerName" required placeholder="Enter customer name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="managementInfo">
+                            Any other information you want Management to be aware of? (Max 150 words) *
+                        </label>
+                        <textarea 
+                            id="managementInfo" 
+                            name="managementInfo" 
+                            rows="6" 
+                            required 
+                            placeholder="Enter additional information for management..."></textarea>
+                        <div class="word-counter">
+                            <span id="wordCount">0</span> / 150 words
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="radio-label">Is the customer due for renewal in the next few weeks? *</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="renewalDue" value="Yes" required>
+                                <span>Yes</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="renewalDue" value="No">
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ltsStatus">What is the customer's LTS status? *</label>
+                        <input type="text" id="ltsStatus" name="ltsStatus" required placeholder="Enter LTS status">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aemVersion">What version of AEM are they running? *</label>
+                        <input type="text" id="aemVersion" name="aemVersion" required placeholder="Enter AEM version">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Add Customer Review</button>
+                        <button type="button" id="clearForm" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Reviews List Section -->
+            <section class="reviews-section">
+                <div class="reviews-header">
+                    <h2>Customer Reviews</h2>
+                    <span class="review-count">(<span id="reviewCount">0</span> reviews)</span>
+                </div>
+
+                <div id="reviewsList" class="reviews-list">
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                        </svg>
+                        <h3>No Reviews Added Yet</h3>
+                        <p>Fill out the form above to add your first customer review</p>
+                    </div>
+                </div>
+
+                <div id="reviewsActions" class="reviews-actions" style="display: none;">
+                    <button id="copyAllBtn" class="btn btn-success">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                        </svg>
+                        Copy All Reviews to Email
+                    </button>
+                    <button id="clearAllBtn" class="btn btn-danger">Clear All Reviews</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Success Message Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="snow-customer-review.js"></script>
+</body>
+</html>
+
