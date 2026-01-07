@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTS Upgrade Tracker</title>
+    <link rel="stylesheet" href="lts-upgrade-tracker.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">LTS Upgrade Tracker</span>
+                </div>
+                <div class="version-badge">v2.0</div>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search CSE, customer, or environment..." class="search-input">
+                </div>
+                <div class="progress-summary" id="progressSummary">
+                    <div class="progress-ring-container">
+                        <svg class="progress-ring" viewBox="0 0 36 36">
+                            <path class="progress-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            <path class="progress-ring-fill" id="progressRingFill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        </svg>
+                        <span class="progress-percent" id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-stats">
+                        <span class="stat-label">Overall Progress</span>
+                        <span class="stat-detail" id="envStats">0/0 environments</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label class="filter-label">Status Filter:</label>
+                <div class="filter-pills">
+                    <button class="filter-pill active" data-filter="all">All</button>
+                    <button class="filter-pill" data-filter="not-started">
+                        <span class="status-dot not-started"></span>Not Started
+                    </button>
+                    <button class="filter-pill" data-filter="in-progress">
+                        <span class="status-dot in-progress"></span>In Progress
+                    </button>
+                    <button class="filter-pill" data-filter="complete">
+                        <span class="status-dot complete"></span>Complete
+                    </button>
+                </div>
+            </div>
+            <div class="view-controls">
+                <button class="view-btn active" data-view="expanded" title="Expanded View">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12H3M21 6H3M21 18H3"/>
+                    </svg>
+                </button>
+                <button class="view-btn" data-view="collapsed" title="Collapsed View">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <main class="main-content" id="mainContent">
+            <!-- CSE cards will be rendered here -->
+        </main>
+
+        <div class="floating-actions">
+            <button class="fab" id="exportBtn" title="Export Data">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7,10 12,15 17,10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+            </button>
+            <button class="fab primary" id="resetBtn" title="Reset All Progress">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                    <path d="M3 3v5h5"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="lts-upgrade-tracker.js"></script>
+</body>
+</html>
+

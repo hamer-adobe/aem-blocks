@@ -81,7 +81,7 @@ class SNOWCustomerReview {
             renewalDue: formData.get('renewalDue'),
             ltsStatus: formData.get('ltsStatus'),
             aemVersion: formData.get('aemVersion'),
-            patching: `${formData.get('patchingSchedule')} - ${formData.get('patchingStatus')}`,
+            securityTickets: formData.get('securityTickets'),
             load: formData.get('load'),
             overages: formData.get('overages'),
             timestamp: new Date().toISOString()
@@ -173,8 +173,8 @@ class SNOWCustomerReview {
                     <div class="review-field-value">${this.escapeHtml(review.aemVersion)}</div>
                 </div>
                 <div class="review-field">
-                    <div class="review-field-label">Patching</div>
-                    <div class="review-field-value">${this.escapeHtml(review.patching)}</div>
+                    <div class="review-field-label">Security Tickets</div>
+                    <div class="review-field-value">${this.escapeHtml(review.securityTickets)}</div>
                 </div>
                 <div class="review-field">
                     <div class="review-field-label">Load</div>
@@ -236,7 +236,7 @@ class SNOWCustomerReview {
     }
 
     generateEmailText() {
-        let text = 'SNOW Customer Reviews\n';
+        let text = 'Weekly Customer Updates\n';
         text += '='.repeat(50) + '\n\n';
         
         // Add each review
@@ -245,7 +245,7 @@ class SNOWCustomerReview {
             text += `Renewal Due Soon: ${review.renewalDue}\n`;
             text += `LTS Status: ${review.ltsStatus}\n`;
             text += `AEM Version: ${review.aemVersion}\n`;
-            text += `Patching: ${review.patching}\n`;
+            text += `Security Tickets: ${review.securityTickets}\n`;
             text += `Load: ${review.load}\n`;
             text += `Overages: ${review.overages}\n`;
             text += `Additional Information: ${review.managementInfo}\n`;

@@ -9,8 +9,8 @@
 <body>
     <div class="container">
         <header class="app-header">
-            <h1>SNOW Customer Review</h1>
-            <p class="subtitle">Capture customer updates for management review</p>
+            <h1>Weekly Customer Updates</h1>
+            <p class="subtitle">Capture customer updates for review</p>
         </header>
 
         <main class="app-main">
@@ -24,18 +24,33 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="managementInfo">
-                            Any other information you want Management to be aware of? (Max 150 words) *
-                        </label>
-                        <textarea 
-                            id="managementInfo" 
-                            name="managementInfo" 
-                            rows="6" 
-                            required 
-                            placeholder="Enter additional information for management..."></textarea>
-                        <div class="word-counter">
-                            <span id="wordCount">0</span> / 150 words
-                        </div>
+                        <label for="aemVersion">What version of AEM are they running? *</label>
+                        <input type="text" id="aemVersion" name="aemVersion" required placeholder="Enter AEM version">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="securityTickets">Security Tickets *</label>
+                        <textarea id="securityTickets" name="securityTickets" rows="4" required placeholder="Enter security tickets information"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ltsStatus">What is the customer's LTS status? *</label>
+                        <textarea id="ltsStatus" name="ltsStatus" rows="4" required placeholder="Enter LTS status"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="overages">Overages *</label>
+                        <input type="text" id="overages" name="overages" required placeholder="Enter overages information">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="load">Load *</label>
+                        <select id="load" name="load" required>
+                            <option value="">Select load</option>
+                            <option value="Small">Small</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Large">Large</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
@@ -53,56 +68,18 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="ltsStatus">What is the customer's LTS status? *</label>
-                        <input type="text" id="ltsStatus" name="ltsStatus" required placeholder="Enter LTS status">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="aemVersion">What version of AEM are they running? *</label>
-                        <input type="text" id="aemVersion" name="aemVersion" required placeholder="Enter AEM version">
-                    </div>
-
-                    <div class="form-group patching-group">
-                        <label class="section-label">Patching *</label>
-                        <div class="patching-container">
-                            <div class="patching-field">
-                                <label class="radio-label">Schedule</label>
-                                <div class="radio-group">
-                                    <label class="radio-option">
-                                        <input type="radio" name="patchingSchedule" value="Monthly" required>
-                                        <span>Monthly</span>
-                                    </label>
-                                    <label class="radio-option">
-                                        <input type="radio" name="patchingSchedule" value="Quarterly">
-                                        <span>Quarterly</span>
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="patching-field">
-                                <label for="patchingStatus">Status</label>
-                                <select id="patchingStatus" name="patchingStatus" required>
-                                    <option value="">Select status</option>
-                                    <option value="Not Started">Not Started</option>
-                                    <option value="In Progress">In Progress</option>
-                                    <option value="Completed">Completed</option>
-                                </select>
-                            </div>
+                        <label for="managementInfo">
+                            What else do I want to share? (Max 150 words) *
+                        </label>
+                        <textarea 
+                            id="managementInfo" 
+                            name="managementInfo" 
+                            rows="6" 
+                            required 
+                            placeholder="Enter additional information for management..."></textarea>
+                        <div class="word-counter">
+                            <span id="wordCount">0</span> / 150 words
                         </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="load">Load *</label>
-                        <select id="load" name="load" required>
-                            <option value="">Select load</option>
-                            <option value="Small">Small</option>
-                            <option value="Medium">Medium</option>
-                            <option value="Large">Large</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="overages">Overages *</label>
-                        <input type="text" id="overages" name="overages" required placeholder="Enter overages information">
                     </div>
 
                     <div class="form-actions">
