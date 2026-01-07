@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suggestions Quality Dashboard</title>
+    <link rel="stylesheet" href="suggestions-quality-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">🎯</span>
+                    <span class="logo-text">Suggestions Quality Dashboard</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="date-range">
+                    <label for="date-range-select">Time Period:</label>
+                    <select id="date-range-select">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                        <option value="365">Last Year</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Starting Number Banner -->
+        <div class="starting-banner">
+            <div class="banner-content">
+                <div class="banner-icon">📝</div>
+                <div class="banner-info">
+                    <div class="banner-label">Total Suggestions Generated</div>
+                    <div class="banner-value" id="totalSuggestions">1,247</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Funnel Visualization -->
+        <div class="main-funnel-section">
+            <h2 class="section-title">Suggestion Flow: Three Gates</h2>
+            <div class="funnel-flow">
+                <div class="flow-stage">
+                    <div class="stage-number">START</div>
+                    <div class="stage-card start-card">
+                        <div class="stage-icon">📋</div>
+                        <div class="stage-value" id="funnel-start">1,247</div>
+                        <div class="stage-label">Generated</div>
+                    </div>
+                </div>
+                
+                <div class="flow-arrow">
+                    <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                        <path d="M0,20 L90,20 L80,10 M90,20 L80,30" fill="none" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <div class="flow-stage">
+                    <div class="stage-number">GATE 1</div>
+                    <div class="stage-card gate1-card">
+                        <div class="stage-icon">✓</div>
+                        <div class="stage-value" id="funnel-gate1">1,153</div>
+                        <div class="stage-label">ESE Approved</div>
+                        <div class="stage-percentage" id="gate1-percent">92.5%</div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">
+                    <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                        <path d="M0,20 L90,20 L80,10 M90,20 L80,30" fill="none" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <div class="flow-stage">
+                    <div class="stage-number">GATE 2</div>
+                    <div class="stage-card gate2-card">
+                        <div class="stage-icon">👤</div>
+                        <div class="stage-value" id="funnel-gate2">903</div>
+                        <div class="stage-label">Customer Interacted</div>
+                        <div class="stage-percentage" id="gate2-percent">78.3%</div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">
+                    <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                        <path d="M0,20 L90,20 L80,10 M90,20 L80,30" fill="none" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <div class="flow-stage">
+                    <div class="stage-number">GATE 3</div>
+                    <div class="stage-card gate3-card">
+                        <div class="stage-icon">🚀</div>
+                        <div class="stage-value" id="funnel-gate3">584</div>
+                        <div class="stage-label">Deployed to Production</div>
+                        <div class="stage-percentage" id="gate3-percent">64.7%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Gate Metrics -->
+        <div class="gates-grid">
+            <!-- Gate 1: ESE Quality Review -->
+            <div class="gate-card">
+                <div class="gate-header gate1-header">
+                    <div class="gate-title">
+                        <span class="gate-number">GATE 1</span>
+                        <h3>ESE Quality Review</h3>
+                    </div>
+                    <div class="gate-icon-large">✓</div>
+                </div>
+                <div class="gate-content">
+                    <div class="gate-metric-main">
+                        <div class="gate-percentage gate1-color">92.5%</div>
+                        <div class="gate-subtitle">Pass Rate</div>
+                    </div>
+                    <div class="gate-chart">
+                        <canvas id="gate1Chart"></canvas>
+                    </div>
+                    <div class="gate-details">
+                        <div class="detail-row">
+                            <span class="detail-label">✓ Approved</span>
+                            <span class="detail-value success">1,153</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">✗ Disqualified</span>
+                            <span class="detail-value danger">94</span>
+                        </div>
+                    </div>
+                    <div class="gate-description">
+                        ESE team reviews suggestions for quality before reaching customers
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gate 2: Customer Interaction -->
+            <div class="gate-card">
+                <div class="gate-header gate2-header">
+                    <div class="gate-title">
+                        <span class="gate-number">GATE 2</span>
+                        <h3>Customer Interaction</h3>
+                    </div>
+                    <div class="gate-icon-large">👤</div>
+                </div>
+                <div class="gate-content">
+                    <div class="gate-metric-main">
+                        <div class="gate-percentage gate2-color">78.3%</div>
+                        <div class="gate-subtitle">Engagement Rate (Avg)</div>
+                    </div>
+                    <div class="gate-chart">
+                        <canvas id="gate2Chart"></canvas>
+                    </div>
+                    <div class="gate-details">
+                        <div class="detail-row">
+                            <span class="detail-label">👍 Deploy Selected</span>
+                            <span class="detail-value success">584</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">👎 Ignored</span>
+                            <span class="detail-value warning">319</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">⏳ No Action</span>
+                            <span class="detail-value muted">250</span>
+                        </div>
+                    </div>
+                    <div class="gate-description">
+                        Average % of customers who interact with suggestions (deploy or ignore)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gate 3: Production Deployment -->
+            <div class="gate-card">
+                <div class="gate-header gate3-header">
+                    <div class="gate-title">
+                        <span class="gate-number">GATE 3</span>
+                        <h3>Production Deployment</h3>
+                    </div>
+                    <div class="gate-icon-large">🚀</div>
+                </div>
+                <div class="gate-content">
+                    <div class="gate-metric-main">
+                        <div class="gate-percentage gate3-color">64.7%</div>
+                        <div class="gate-subtitle">Deployment Success Rate</div>
+                    </div>
+                    <div class="gate-chart">
+                        <canvas id="gate3Chart"></canvas>
+                    </div>
+                    <div class="gate-details">
+                        <div class="detail-row">
+                            <span class="detail-label">✓ Deployed Selected</span>
+                            <span class="detail-value">584</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">🚀 Made to Production</span>
+                            <span class="detail-value success">378</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">⚠️ Did Not Deploy</span>
+                            <span class="detail-value danger">206</span>
+                        </div>
+                    </div>
+                    <div class="gate-description">
+                        Of deployed suggestions, % that successfully reach production
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer-Level Breakdown -->
+        <div class="customer-table-section">
+            <h2 class="section-title">Customer-Level Performance</h2>
+            <div class="table-controls">
+                <input type="text" id="customer-search" placeholder="Search customers...">
+                <button id="export-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7,10 12,15 17,10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Export Data
+                </button>
+            </div>
+            <div class="table-container">
+                <table id="customer-table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Generated</th>
+                            <th>Gate 1: ESE Approved</th>
+                            <th>Gate 2: Customer Engaged</th>
+                            <th>Gate 3: Deployed</th>
+                            <th>End-to-End</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Summary Statistics -->
+        <div class="summary-section">
+            <h2 class="section-title">Key Insights</h2>
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="summary-icon">👥</div>
+                    <div class="summary-content">
+                        <div class="summary-value">12</div>
+                        <div class="summary-label">Active Customers</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">📝</div>
+                    <div class="summary-content">
+                        <div class="summary-value">104</div>
+                        <div class="summary-label">Avg Suggestions/Customer</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">🎯</div>
+                    <div class="summary-content">
+                        <div class="summary-value">30.3%</div>
+                        <div class="summary-label">End-to-End Success Rate</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">⏱️</div>
+                    <div class="summary-content">
+                        <div class="summary-value">3.2 days</div>
+                        <div class="summary-label">Avg Time to Production</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="suggestions-quality-dashboard.js"></script>
+</body>
+</html>
+
