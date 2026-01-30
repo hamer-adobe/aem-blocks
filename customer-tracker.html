@@ -21,6 +21,11 @@
             <section id="customerListSection" class="customer-list-section">
                 <div class="list-controls">
                     <div class="filters">
+                        <label class="exclusion-filter-toggle">
+                            <input type="checkbox" id="showExcludedFilter">
+                            <span class="exclusion-filter-slider"></span>
+                            <span class="exclusion-filter-label">Show Excluded</span>
+                        </label>
                         <select id="statusFilter" class="filter-select">
                             <option value="">All Statuses</option>
                             <option value="Free-Trial">Free Trial</option>
@@ -234,6 +239,32 @@
                             <div class="form-group full-width">
                                 <label for="backofficeLinks">Back Office Link(s)</label>
                                 <textarea id="backofficeLinks" name="backofficeLinks" rows="2" placeholder="Enter multiple links, one per line"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Exclusion Settings -->
+                        <div class="form-section">
+                            <h3 class="section-title">Exclusion Settings</h3>
+                            <div class="exclusion-toggle-container">
+                                <label class="exclusion-toggle">
+                                    <input type="checkbox" id="excluded" name="excluded">
+                                    <span class="exclusion-slider"></span>
+                                    <span class="exclusion-label">Exclude from reporting</span>
+                                </label>
+                            </div>
+                            <div id="exclusionDetails" class="exclusion-details" style="display: none;">
+                                <div class="form-grid">
+                                    <div class="form-group full-width">
+                                        <label for="exclusionReason">Exclusion Reason *</label>
+                                        <textarea id="exclusionReason" name="exclusionReason" rows="2" placeholder="Enter reason for exclusion..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="subsection" id="exclusionHistorySection" style="display: none;">
+                                <div class="subsection-header">
+                                    <h4>Exclusion History</h4>
+                                </div>
+                                <div id="exclusionHistoryList" class="exclusion-history-list"></div>
                             </div>
                         </div>
 

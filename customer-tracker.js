@@ -28,6 +28,7 @@ class CustomerTracker {
         document.getElementById('statusFilter').addEventListener('change', () => this.renderCustomers());
         document.getElementById('deploymentFilter').addEventListener('change', () => this.renderCustomers());
         document.getElementById('geoFilter').addEventListener('change', () => this.renderCustomers());
+        document.getElementById('showExcludedFilter').addEventListener('change', () => this.renderCustomers());
         
         // View toggle
         document.getElementById('cardViewBtn').addEventListener('click', () => this.switchView('card'));
@@ -37,12 +38,23 @@ class CustomerTracker {
         document.getElementById('addContactBtn').addEventListener('click', () => this.addContact());
         document.getElementById('addDomainBtn').addEventListener('click', () => this.addDomain());
         
+        // Exclusion toggle in form
+        document.getElementById('excluded').addEventListener('change', (e) => this.toggleExclusionDetails(e.target.checked));
+        
         // Close modal on outside click
         document.getElementById('customerFormModal').addEventListener('click', (e) => {
             if (e.target.id === 'customerFormModal') {
                 this.closeModal();
             }
         });
+    }
+
+    toggleExclusionDetails(show) {
+        const detailsSection = document.getElementById('exclusionDetails');
+        detailsSection.style.display = show ? 'block' : 'none';
+        if (!show) {
+            document.getElementById('exclusionReason').value = '';
+        }
     }
 
     loadCustomers() {
@@ -132,6 +144,9 @@ class CustomerTracker {
         form.reset();
         document.getElementById('domainsList').innerHTML = '';
         document.getElementById('customerContacts').innerHTML = '';
+        document.getElementById('exclusionDetails').style.display = 'none';
+        document.getElementById('exclusionHistorySection').style.display = 'none';
+        document.getElementById('exclusionHistoryList').innerHTML = '';
         
         if (customer) {
             this.editingId = customer.id;
@@ -172,6 +187,18 @@ class CustomerTracker {
             }
         });
         
+        // Populate exclusion settings
+        const excludedCheckbox = document.getElementById('excluded');
+        excludedCheckbox.checked = customer.excluded || false;
+        this.toggleExclusionDetails(customer.excluded || false);
+        
+        if (customer.exclusionReason) {
+            document.getElementById('exclusionReason').value = customer.exclusionReason;
+        }
+        
+        // Populate exclusion history
+        this.renderExclusionHistory(customer.exclusionHistory || []);
+        
         // Populate domains
         if (customer.domains && customer.domains.length > 0) {
             customer.domains.forEach(domain => {
@@ -185,6 +212,41 @@ class CustomerTracker {
                 this.addContact(contact);
             });
         }
+    }
+
+    renderExclusionHistory(history) {
+        const historySection = document.getElementById('exclusionHistorySection');
+        const historyList = document.getElementById('exclusionHistoryList');
+        
+        if (!history || history.length === 0) {
+            historySection.style.display = 'none';
+            historyList.innerHTML = '';
+            return;
+        }
+        
+        historySection.style.display = 'block';
+        historyList.innerHTML = history.map((entry, index) => `
+            <div class="exclusion-history-item ${entry.action}">
+                <div class="exclusion-history-header">
+                    <span class="exclusion-history-action ${entry.action}">
+                        ${entry.action === 'excluded' ? '🚫 Excluded' : '✅ Restored'}
+                    </span>
+                    <span class="exclusion-history-date">${this.formatDate(entry.date)}</span>
+                </div>
+                ${entry.reason ? `<div class="exclusion-history-reason">${entry.reason}</div>` : ''}
+            </div>
+        `).join('');
+    }
+
+    formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'short', 
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
     }
 
     addDomain(data = null) {
@@ -255,6 +317,22 @@ class CustomerTracker {
         e.preventDefault();
         
         const formData = new FormData(e.target);
+        const isExcluded = document.getElementById('excluded').checked;
+        const exclusionReason = formData.get('exclusionReason') || '';
+        
+        // Validate exclusion reason if excluding
+        if (isExcluded && !exclusionReason.trim()) {
+            alert('Please provide a reason for excluding this customer.');
+            document.getElementById('exclusionReason').focus();
+            return;
+        }
+        
+        // Get existing customer data for history tracking
+        let existingCustomer = null;
+        if (this.editingId) {
+            existingCustomer = this.customers.find(c => c.id === this.editingId);
+        }
+        
         const customer = {
             id: this.editingId || this.generateId()
         };
@@ -274,6 +352,28 @@ class CustomerTracker {
         simpleFields.forEach(field => {
             customer[field] = formData.get(field) || '';
         });
+        
+        // Handle exclusion with history tracking
+        customer.excluded = isExcluded;
+        customer.exclusionReason = isExcluded ? exclusionReason : '';
+        customer.exclusionHistory = existingCustomer?.exclusionHistory || [];
+        
+        // Track exclusion status changes
+        const wasExcluded = existingCustomer?.excluded || false;
+        if (isExcluded !== wasExcluded) {
+            customer.exclusionHistory.push({
+                action: isExcluded ? 'excluded' : 'restored',
+                reason: isExcluded ? exclusionReason : (existingCustomer?.exclusionReason || ''),
+                date: new Date().toISOString()
+            });
+        } else if (isExcluded && exclusionReason !== existingCustomer?.exclusionReason) {
+            // Reason changed while still excluded - update last entry or add new
+            customer.exclusionHistory.push({
+                action: 'excluded',
+                reason: exclusionReason,
+                date: new Date().toISOString()
+            });
+        }
         
         // Get domains
         const domainUrls = formData.getAll('domainUrl[]');
@@ -326,12 +426,19 @@ class CustomerTracker {
         const statusFilter = document.getElementById('statusFilter').value;
         const deploymentFilter = document.getElementById('deploymentFilter').value;
         const geoFilter = document.getElementById('geoFilter').value;
+        const showExcluded = document.getElementById('showExcludedFilter').checked;
+        
+        // Filter by exclusion status first
+        if (!showExcluded) {
+            filtered = filtered.filter(c => !c.excluded);
+        }
         
         if (searchTerm) {
             filtered = filtered.filter(c => 
                 c.companyName.toLowerCase().includes(searchTerm) ||
                 (c.industry && c.industry.toLowerCase().includes(searchTerm)) ||
-                (c.accountManager && c.accountManager.toLowerCase().includes(searchTerm))
+                (c.accountManager && c.accountManager.toLowerCase().includes(searchTerm)) ||
+                (c.exclusionReason && c.exclusionReason.toLowerCase().includes(searchTerm))
             );
         }
         
@@ -394,10 +501,13 @@ class CustomerTracker {
         }
         
         container.innerHTML = customers.map(customer => `
-            <div class="customer-card">
+            <div class="customer-card ${customer.excluded ? 'excluded' : ''}">
                 <div class="card-header">
                     <div>
-                        <div class="card-title">${customer.companyName}</div>
+                        <div class="card-title">
+                            ${customer.companyName}
+                            ${customer.excluded ? '<span class="excluded-badge">Excluded</span>' : ''}
+                        </div>
                         <div class="card-subtitle">${customer.industry || 'No industry specified'}</div>
                     </div>
                     <div class="card-actions">
@@ -413,6 +523,12 @@ class CustomerTracker {
                         </button>
                     </div>
                 </div>
+                ${customer.excluded ? `
+                <div class="exclusion-reason-preview">
+                    <span class="exclusion-reason-label">Exclusion Reason:</span>
+                    <span class="exclusion-reason-text">${customer.exclusionReason || 'No reason provided'}</span>
+                </div>
+                ` : ''}
                 <div class="card-content">
                     <div class="card-row">
                         <span class="card-label">Status</span>
@@ -466,6 +582,7 @@ class CustomerTracker {
                         <th>Company</th>
                         <th>Industry</th>
                         <th>Status</th>
+                        <th>Excluded</th>
                         <th>Deployment</th>
                         <th>GEO</th>
                         <th>Account Manager</th>
@@ -475,10 +592,15 @@ class CustomerTracker {
                 </thead>
                 <tbody>
                     ${customers.map(customer => `
-                        <tr>
+                        <tr class="${customer.excluded ? 'excluded-row' : ''}">
                             <td><strong>${customer.companyName}</strong></td>
                             <td>${customer.industry || 'N/A'}</td>
                             <td><span class="status-badge status-${customer.status.toLowerCase().replace(' ', '-')}">${customer.status}</span></td>
+                            <td>
+                                ${customer.excluded 
+                                    ? `<span class="excluded-badge" title="${customer.exclusionReason || 'No reason'}">Excluded</span>` 
+                                    : '<span class="included-badge">Active</span>'}
+                            </td>
                             <td>${customer.deploymentType || 'N/A'}</td>
                             <td>${customer.geo || 'N/A'}</td>
                             <td>${customer.accountManager || 'N/A'}</td>
