@@ -14,6 +14,38 @@ const customerData = [
     { name: 'CodeMaster Pro', generated: 70, gate1: 63, gate2: 51, gate3: 33 }
 ];
 
+// Suggestion types
+const suggestionTypes = ['A11Y', 'SEO', 'Paid Media', 'Security', 'CWV'];
+
+// Generate detailed breakdown data for each customer and type
+function generateTypeBreakdown() {
+    const breakdown = [];
+    
+    customerData.forEach(customer => {
+        suggestionTypes.forEach(type => {
+            // Distribute suggestions across types with some randomness
+            const typeRatio = Math.random() * 0.3 + 0.15; // 15-45% per type
+            const generated = Math.floor(customer.generated * typeRatio);
+            const gate1 = Math.floor(generated * (customer.gate1 / customer.generated) * (Math.random() * 0.2 + 0.9));
+            const gate2 = Math.floor(gate1 * (customer.gate2 / customer.gate1) * (Math.random() * 0.2 + 0.9));
+            const gate3 = Math.floor(gate2 * (customer.gate3 / customer.gate2) * (Math.random() * 0.2 + 0.9));
+            
+            breakdown.push({
+                customer: customer.name,
+                type: type,
+                generated: generated,
+                gate1: gate1,
+                gate2: gate2,
+                gate3: gate3
+            });
+        });
+    });
+    
+    return breakdown;
+}
+
+const typeBreakdownData = generateTypeBreakdown();
+
 // Calculate totals
 const totals = {
     generated: customerData.reduce((sum, c) => sum + c.generated, 0),
@@ -47,26 +79,26 @@ const chartOptions = {
                 callback: function(value) {
                     return value + '%';
                 },
-                color: '#8892a8',
+                color: '#6c757d',
                 font: {
-                    family: "'JetBrains Mono', monospace",
-                    size: 11
+                    family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                    size: 12
                 }
             },
             grid: {
-                color: '#2a3a50'
+                color: '#e9ecef'
             }
         },
         x: {
             ticks: {
-                color: '#8892a8',
+                color: '#6c757d',
                 font: {
-                    family: "'JetBrains Mono', monospace",
-                    size: 11
+                    family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                    size: 12
                 }
             },
             grid: {
-                color: '#2a3a50'
+                color: '#e9ecef'
             }
         }
     }
@@ -83,13 +115,14 @@ function initCharts() {
             datasets: [{
                 label: 'ESE Approval Rate',
                 data: [89.5, 91.2, 92.0, 92.5],
-                borderColor: '#39ff14',
-                backgroundColor: 'rgba(57, 255, 20, 0.1)',
+                borderColor: '#28a745',
+                backgroundColor: 'rgba(40, 167, 69, 0.1)',
                 tension: 0.4,
                 fill: true,
                 pointRadius: 5,
                 pointHoverRadius: 7,
-                pointBackgroundColor: '#39ff14'
+                pointBackgroundColor: '#28a745',
+                borderWidth: 3
             }]
         },
         options: chartOptions
@@ -104,9 +137,9 @@ function initCharts() {
             datasets: [{
                 label: 'Engagement Rate',
                 data: [74.5, 76.2, 77.8, 78.3],
-                backgroundColor: 'rgba(0, 255, 242, 0.6)',
-                borderColor: '#00fff2',
-                borderWidth: 2,
+                backgroundColor: 'rgba(0, 102, 204, 0.8)',
+                borderColor: '#0066cc',
+                borderWidth: 0,
                 borderRadius: 6
             }]
         },
@@ -122,13 +155,14 @@ function initCharts() {
             datasets: [{
                 label: 'Deployment Rate',
                 data: [60.2, 62.5, 63.8, 64.7],
-                borderColor: '#bd93f9',
-                backgroundColor: 'rgba(189, 147, 249, 0.1)',
+                borderColor: '#6f42c1',
+                backgroundColor: 'rgba(111, 66, 193, 0.1)',
                 tension: 0.4,
                 fill: true,
                 pointRadius: 5,
                 pointHoverRadius: 7,
-                pointBackgroundColor: '#bd93f9'
+                pointBackgroundColor: '#6f42c1',
+                borderWidth: 3
             }]
         },
         options: chartOptions
@@ -199,6 +233,128 @@ function getScoreClass(score) {
     return 'score-poor';
 }
 
+// Helper function to get type badge class
+function getTypeBadgeClass(type) {
+    const typeMap = {
+        'A11Y': 'a11y-badge',
+        'SEO': 'seo-badge',
+        'Paid Media': 'paid-badge',
+        'Security': 'security-badge',
+        'CWV': 'cwv-badge'
+    };
+    return typeMap[type] || '';
+}
+
+// Populate type breakdown table with collapsible customer cards
+function populateTypeBreakdownTable(searchTerm = '') {
+    const container = document.getElementById('type-breakdown-container');
+    container.innerHTML = '';
+
+    // Group data by customer
+    const customerGroups = {};
+    typeBreakdownData.forEach(item => {
+        if (!customerGroups[item.customer]) {
+            customerGroups[item.customer] = [];
+        }
+        customerGroups[item.customer].push(item);
+    });
+
+    // Filter by search term
+    Object.keys(customerGroups).forEach(customerName => {
+        const items = customerGroups[customerName];
+        
+        // Check if customer or any type matches search
+        const matchesSearch = searchTerm === '' || 
+            customerName.toLowerCase().includes(searchTerm) ||
+            items.some(item => item.type.toLowerCase().includes(searchTerm));
+        
+        if (!matchesSearch) return;
+
+        // Create customer card
+        const card = document.createElement('div');
+        card.className = 'type-customer-card';
+        
+        // Create header
+        const header = document.createElement('div');
+        header.className = 'type-customer-header';
+        header.innerHTML = `
+            <span class="type-customer-name">${customerName}</span>
+            <div class="type-customer-toggle">
+                <span>View Breakdown</span>
+                <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </div>
+        `;
+        
+        // Create content
+        const content = document.createElement('div');
+        content.className = 'type-breakdown-content';
+        
+        const table = document.createElement('table');
+        table.className = 'type-breakdown-table';
+        
+        table.innerHTML = `
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Generated</th>
+                    <th>ESE Approved</th>
+                    <th>Customer Engaged</th>
+                    <th>Deployed</th>
+                    <th>Generated to Implemented</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${items.map(item => {
+                    const gate1Pct = item.generated > 0 ? (item.gate1 / item.generated * 100) : 0;
+                    const gate2Pct = item.gate1 > 0 ? (item.gate2 / item.gate1 * 100) : 0;
+                    const gate3Pct = item.gate2 > 0 ? (item.gate3 / item.gate2 * 100) : 0;
+                    const e2ePct = item.generated > 0 ? (item.gate3 / item.generated * 100) : 0;
+                    
+                    const gate1Class = getScoreClass(gate1Pct);
+                    const gate2Class = getScoreClass(gate2Pct);
+                    const gate3Class = getScoreClass(gate3Pct);
+                    const e2eClass = getScoreClass(e2ePct);
+                    const typeBadgeClass = getTypeBadgeClass(item.type);
+                    
+                    return `
+                        <tr>
+                            <td><span class="type-badge ${typeBadgeClass}">${item.type}</span></td>
+                            <td>${item.generated}</td>
+                            <td>
+                                <span class="score-badge ${gate1Class}">${item.gate1}</span>
+                                <span style="color: var(--text-muted); font-size: 11px; margin-left: 4px;">${gate1Pct.toFixed(0)}%</span>
+                            </td>
+                            <td>
+                                <span class="score-badge ${gate2Class}">${item.gate2}</span>
+                                <span style="color: var(--text-muted); font-size: 11px; margin-left: 4px;">${gate2Pct.toFixed(0)}%</span>
+                            </td>
+                            <td>
+                                <span class="score-badge ${gate3Class}">${item.gate3}</span>
+                                <span style="color: var(--text-muted); font-size: 11px; margin-left: 4px;">${gate3Pct.toFixed(0)}%</span>
+                            </td>
+                            <td>
+                                <span class="score-badge ${e2eClass}">${e2ePct.toFixed(1)}%</span>
+                            </td>
+                        </tr>
+                    `;
+                }).join('')}
+            </tbody>
+        `;
+        
+        content.appendChild(table);
+        card.appendChild(header);
+        card.appendChild(content);
+        container.appendChild(card);
+        
+        // Add click handler
+        header.addEventListener('click', () => {
+            card.classList.toggle('expanded');
+        });
+    });
+}
+
 // Search functionality
 function setupSearch() {
     const searchInput = document.getElementById('customer-search');
@@ -209,6 +365,13 @@ function setupSearch() {
         );
         populateCustomerTable(filteredData);
     });
+    
+    // Type breakdown search
+    const typeSearchInput = document.getElementById('type-search');
+    typeSearchInput.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        populateTypeBreakdownTable(searchTerm);
+    });
 }
 
 // Export functionality
@@ -218,11 +381,18 @@ function setupExport() {
         const csvContent = generateCSV();
         downloadCSV(csvContent, 'suggestions-quality-dashboard.csv');
     });
+    
+    // Type breakdown export
+    const exportTypeBtn = document.getElementById('export-type-btn');
+    exportTypeBtn.addEventListener('click', () => {
+        const csvContent = generateTypeCSV();
+        downloadCSV(csvContent, 'suggestions-type-breakdown.csv');
+    });
 }
 
 // Generate CSV from data
 function generateCSV() {
-    const headers = ['Customer', 'Generated', 'Gate 1: ESE Approved', 'Gate 1 %', 'Gate 2: Customer Engaged', 'Gate 2 %', 'Gate 3: Deployed', 'Gate 3 %', 'End-to-End %'];
+    const headers = ['Customer', 'Generated', 'Gate 1: ESE Approved', 'Gate 1 %', 'Gate 2: Customer Engaged', 'Gate 2 %', 'Gate 3: Deployed', 'Gate 3 %', 'Generated to Implemented %'];
     const rows = customerData.map(customer => {
         const gate1Pct = (customer.gate1 / customer.generated * 100).toFixed(1);
         const gate2Pct = (customer.gate2 / customer.gate1 * 100).toFixed(1);
@@ -252,6 +422,37 @@ function generateCSV() {
         + totals.gate2 + ',' + percentages.gate2.toFixed(1) + '%,' 
         + totals.gate3 + ',' + percentages.gate3.toFixed(1) + '%,' 
         + percentages.endToEnd.toFixed(1) + '%\n';
+
+    return csv;
+}
+
+// Generate CSV for type breakdown
+function generateTypeCSV() {
+    const headers = ['Customer', 'Type', 'Generated', 'ESE Approved', 'ESE %', 'Customer Engaged', 'Engaged %', 'Deployed', 'Deployed %', 'Generated to Implemented %'];
+    const rows = typeBreakdownData.map(item => {
+        const gate1Pct = item.generated > 0 ? (item.gate1 / item.generated * 100).toFixed(1) : '0.0';
+        const gate2Pct = item.gate1 > 0 ? (item.gate2 / item.gate1 * 100).toFixed(1) : '0.0';
+        const gate3Pct = item.gate2 > 0 ? (item.gate3 / item.gate2 * 100).toFixed(1) : '0.0';
+        const e2ePct = item.generated > 0 ? (item.gate3 / item.generated * 100).toFixed(1) : '0.0';
+        
+        return [
+            item.customer,
+            item.type,
+            item.generated,
+            item.gate1,
+            gate1Pct + '%',
+            item.gate2,
+            gate2Pct + '%',
+            item.gate3,
+            gate3Pct + '%',
+            e2ePct + '%'
+        ];
+    });
+
+    let csv = headers.join(',') + '\n';
+    rows.forEach(row => {
+        csv += row.join(',') + '\n';
+    });
 
     return csv;
 }
@@ -338,6 +539,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateFunnelValues();
     initCharts();
     populateCustomerTable();
+    populateTypeBreakdownTable();
     setupSearch();
     setupExport();
     setupDateRange();

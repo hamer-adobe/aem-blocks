@@ -56,6 +56,15 @@ class LTSUpgradeTracker {
                                 { id: 'vail-stage', name: 'Stage', status: 'not-started' },
                                 { id: 'vail-prod', name: 'Prod', status: 'not-started' }
                             ]
+                        },
+                        {
+                            id: 'fox-rent-a-car',
+                            name: 'Fox Rent-a-Car',
+                            environments: [
+                                { id: 'fox-qa', name: 'QA', status: 'not-started' },
+                                { id: 'fox-stage', name: 'Stage', status: 'not-started' },
+                                { id: 'fox-prod', name: 'Prod', status: 'not-started' }
+                            ]
                         }
                     ]
                 },

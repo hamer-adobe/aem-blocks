@@ -60,7 +60,6 @@
                 </div>
 
                 <div class="flow-stage">
-                    <div class="stage-number">GATE 1</div>
                     <div class="stage-card gate1-card">
                         <div class="stage-icon">✓</div>
                         <div class="stage-value" id="funnel-gate1">1,153</div>
@@ -76,7 +75,6 @@
                 </div>
 
                 <div class="flow-stage">
-                    <div class="stage-number">GATE 2</div>
                     <div class="stage-card gate2-card">
                         <div class="stage-icon">👤</div>
                         <div class="stage-value" id="funnel-gate2">903</div>
@@ -92,7 +90,6 @@
                 </div>
 
                 <div class="flow-stage">
-                    <div class="stage-number">GATE 3</div>
                     <div class="stage-card gate3-card">
                         <div class="stage-icon">🚀</div>
                         <div class="stage-value" id="funnel-gate3">584</div>
@@ -105,11 +102,10 @@
 
         <!-- Detailed Gate Metrics -->
         <div class="gates-grid">
-            <!-- Gate 1: ESE Quality Review -->
+            <!-- ESE Quality Review -->
             <div class="gate-card">
                 <div class="gate-header gate1-header">
                     <div class="gate-title">
-                        <span class="gate-number">GATE 1</span>
                         <h3>ESE Quality Review</h3>
                     </div>
                     <div class="gate-icon-large">✓</div>
@@ -138,11 +134,10 @@
                 </div>
             </div>
 
-            <!-- Gate 2: Customer Interaction -->
+            <!-- Customer Interaction -->
             <div class="gate-card">
                 <div class="gate-header gate2-header">
                     <div class="gate-title">
-                        <span class="gate-number">GATE 2</span>
                         <h3>Customer Interaction</h3>
                     </div>
                     <div class="gate-icon-large">👤</div>
@@ -175,11 +170,10 @@
                 </div>
             </div>
 
-            <!-- Gate 3: Production Deployment -->
+            <!-- Production Deployment -->
             <div class="gate-card">
                 <div class="gate-header gate3-header">
                     <div class="gate-title">
-                        <span class="gate-number">GATE 3</span>
                         <h3>Production Deployment</h3>
                     </div>
                     <div class="gate-icon-large">🚀</div>
@@ -233,16 +227,35 @@
                         <tr>
                             <th>Customer</th>
                             <th>Generated</th>
-                            <th>Gate 1: ESE Approved</th>
-                            <th>Gate 2: Customer Engaged</th>
-                            <th>Gate 3: Deployed</th>
-                            <th>End-to-End</th>
+                            <th>ESE Approved</th>
+                            <th>Customer Engaged</th>
+                            <th>Deployed</th>
+                            <th>Generated to Implemented</th>
                         </tr>
                     </thead>
                     <tbody>
                         <!-- Data will be populated by JavaScript -->
                     </tbody>
                 </table>
+            </div>
+        </div>
+
+        <!-- Suggestion Type Breakdown by Customer -->
+        <div class="customer-table-section">
+            <h2 class="section-title">Suggestion Type Breakdown by Customer</h2>
+            <div class="table-controls">
+                <input type="text" id="type-search" placeholder="Search customers or suggestion types...">
+                <button id="export-type-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7,10 12,15 17,10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Export Type Data
+                </button>
+            </div>
+            <div id="type-breakdown-container">
+                <!-- Customer breakdown cards will be populated by JavaScript -->
             </div>
         </div>
 
@@ -268,7 +281,7 @@
                     <div class="summary-icon">🎯</div>
                     <div class="summary-content">
                         <div class="summary-value">30.3%</div>
-                        <div class="summary-label">End-to-End Success Rate</div>
+                        <div class="summary-label">Generated to Implemented</div>
                     </div>
                 </div>
                 <div class="summary-card">
